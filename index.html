@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Brief — vibe-anything.com</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+:root {
+  --ink: #1a1917;
+  --ink2: #6b6963;
+  --ink3: #a8a49e;
+  --bg: #f5f3ef;
+  --bg2: #eceae5;
+  --bg3: #e2dfd9;
+  --accent: #e84d2a;
+  --accent2: #c73d1d;
+  --border: rgba(26,25,23,0.12);
+  --border2: rgba(26,25,23,0.22);
+  --radius: 6px;
+  --radius-lg: 10px;
+  --mono: 'DM Mono', monospace;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; }
+
+body { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ── HEADER ─────────────────────────────────────────── */
+.site-header {
+  padding: 28px 40px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.wordmark {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.wordmark span { color: var(--accent); }
+.header-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink3);
+  letter-spacing: 0.03em;
+  text-align: right;
+  line-height: 1.7;
+}
+
+/* ── HERO ────────────────────────────────────────────── */
+.hero {
+  padding: 48px 40px 32px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.hero-title {
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  max-width: 640px;
+  margin-bottom: 16px;
+}
+.hero-title em { font-style: italic; color: var(--ink2); }
+.hero-desc {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.65;
+  max-width: 520px;
+}
+
+/* ── LAYOUT ──────────────────────────────────────────── */
+.app {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── SIDEBAR NAV ─────────────────────────────────────── */
+.sidebar {
+  border-right: 1px solid var(--border);
+  padding: 32px 0;
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 180px);
+  overflow-y: auto;
+}
+.nav-section {
+  margin-bottom: 4px;
+}
+.nav-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--ink3);
+  text-transform: uppercase;
+  padding: 16px 24px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 24px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink2);
+  transition: color 0.15s, background 0.15s;
+  border-left: 2px solid transparent;
+}
+.nav-item:hover { color: var(--ink); background: var(--bg2); }
+.nav-item.active {
+  color: var(--ink);
+  font-weight: 500;
+  border-left-color: var(--accent);
+  background: var(--bg2);
+}
+.nav-item.done .nav-check { opacity: 1; }
+.nav-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink3);
+  min-width: 18px;
+}
+.nav-check {
+  margin-left: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-check::after {
+  content: '';
+  width: 6px;
+  height: 4px;
+  border-left: 1.5px solid white;
+  border-bottom: 1.5px solid white;
+  transform: rotate(-45deg) translateY(-1px);
+  display: block;
+}
+
+/* ── MAIN CONTENT ────────────────────────────────────── */
+.main { overflow-y: auto; }
+
+.section { display: none; padding: 40px; max-width: 740px; }
+.section.active { display: block; }
+
+.section-header { margin-bottom: 32px; }
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.section-title {
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.section-desc {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.6;
+}
+.builder-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  background: var(--bg3);
+  color: var(--ink2);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 3px 8px;
+  margin-left: 10px;
+  vertical-align: middle;
+  letter-spacing: 0.05em;
+}
+
+/* ── QUESTIONS ───────────────────────────────────────── */
+.q-block { margin-bottom: 28px; }
+.q-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.q-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 0.06em;
+}
+.q-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.q-hint {
+  font-size: 12px;
+  color: var(--ink2);
+  line-height: 1.55;
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+input[type="text"], textarea, select {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none;
+}
+input[type="text"]:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(232,77,42,0.1);
+}
+textarea { line-height: 1.55; }
+
+.q-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* vibe pills */
+.vibe-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.vibe-pill {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-family: var(--mono);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  cursor: pointer;
+  background: white;
+  color: var(--ink2);
+  transition: all 0.15s;
+  user-select: none;
+}
+.vibe-pill:hover { border-color: var(--ink); color: var(--ink); }
+.vibe-pill.on {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+
+/* stack options */
+.stack-grid { display: flex; flex-direction: column; gap: 8px; }
+.stack-opt {
+  padding: 12px 14px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  background: white;
+  transition: border-color 0.15s;
+}
+.stack-opt:hover { border-color: var(--ink2); }
+.stack-opt.on { border-color: var(--ink); border-width: 1.5px; background: var(--bg); }
+.stack-opt .sn { font-size: 13px; font-weight: 500; color: var(--ink); }
+.stack-opt .sw { font-size: 11px; color: var(--ink2); margin-top: 2px; font-family: var(--mono); }
+
+/* field groups */
+.field-group { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.field-group .q-block {
+  margin: 0;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.field-group .q-block:last-child { border-bottom: none; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ── NAV BUTTONS ─────────────────────────────────────── */
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  background: white;
+  color: var(--ink2);
+  transition: all 0.15s;
+}
+.btn:hover { color: var(--ink); border-color: var(--ink); }
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.btn-primary:hover { background: var(--ink2); border-color: var(--ink2); color: white; }
+.btn-generate {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  font-size: 14px;
+  padding: 11px 28px;
+}
+.btn-generate:hover { background: var(--accent2); border-color: var(--accent2); color: white; }
+.step-counter {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink3);
+}
+
+/* ── GENERATE OUTPUT ─────────────────────────────────── */
+.output-wrap { display: none; margin-top: 32px; }
+.output-wrap.visible { display: block; }
+.output-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.output-title {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink2);
+  letter-spacing: 0.04em;
+}
+.copy-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 5px 12px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  cursor: pointer;
+  background: white;
+  color: var(--ink2);
+  transition: all 0.15s;
+}
+.copy-btn:hover { border-color: var(--ink); color: var(--ink); }
+.copy-btn.copied { color: #2a7a4e; border-color: #2a7a4e; }
+.output-box {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.65;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  max-height: 460px;
+  overflow-y: auto;
+  color: var(--ink2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.output-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--ink3);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 680px) {
+  .site-header { padding: 20px; }
+  .hero { padding: 28px 20px 24px; }
+  .app { grid-template-columns: 1fr; }
+  .sidebar {
+    position: static;
+    height: auto;
+    display: flex;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+  }
+  .nav-label { display: none; }
+  .nav-item { white-space: nowrap; padding: 6px 14px; border-left: none; border-bottom: 2px solid transparent; }
+  .nav-item.active { border-left-color: transparent; border-bottom-color: var(--accent); }
+  .section { padding: 24px 20px; }
+  .two-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wordmark">vibe<span>-</span>anything</div>
+  <div class="header-meta">Site Brief System v2.0<br>Claude Code Edition</div>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">40 questions before you build</div>
+  <h1 class="hero-title">The brief <em>is</em><br>the prompt.</h1>
+  <p class="hero-desc">Fill in sections 01–04 with your client. Complete 05–06 yourself. Hit Generate — you get a <code>BRIEF.md</code> ready to drop into Claude Code.</p>
+</div>
+
+<div class="app">
+  <nav class="sidebar">
+    <div class="nav-section">
+      <div class="nav-label">Client</div>
+      <button class="nav-item active" onclick="goTo(0)"><span class="nav-num">01</span> Business<span class="nav-check"></span></button>
+      <button class="nav-item" onclick="goTo(1)"><span class="nav-num">02</span> Brand<span class="nav-check"></span></button>
+      <button class="nav-item" onclick="goTo(2)"><span class="nav-num">03</span> Pages<span class="nav-check"></span></button>
+      <button class="nav-item" onclick="goTo(3)"><span class="nav-num">04</span> Functionality<span class="nav-check"></span></button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Builder</div>
+      <button class="nav-item" onclick="goTo(4)"><span class="nav-num">05</span> Tech<span class="nav-check"></span></button>
+      <button class="nav-item" onclick="goTo(5)"><span class="nav-num">06</span> Content<span class="nav-check"></span></button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Output</div>
+      <button class="nav-item" onclick="goTo(6)"><span class="nav-num">↗</span> Generate</button>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- SECTION 01 -->
+    <div class="section active" id="s0">
+      <div class="section-header">
+        <div class="section-num">01 · The Business</div>
+        <h2 class="section-title">Who you are, what you sell</h2>
+        <p class="section-desc">One sentence answers only. If it takes a paragraph, the sentence isn't written yet.</p>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q01</span><label class="q-label" for="q1">Business name</label></div>
+        <input type="text" id="q1" placeholder="The name that goes on the website" value="Vibe Anything">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q02</span><label class="q-label" for="q2">One sentence</label></div>
+        <p class="q-hint">Bad: "We leverage cutting-edge solutions to drive growth." Good: "I make custom speakers for studios that can't find anything off the shelf."</p>
+        <textarea id="q2" rows="2">I help arts organisations, cultural institutions, and creative businesses build and ship digital tools, installations, and experiences — fast, without the agency overhead.</textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q03</span><label class="q-label" for="q3">Ideal customer</label></div>
+        <p class="q-hint">One specific person. Job, problem, what they've already tried.</p>
+        <textarea id="q3" rows="3">A creative director or producer at a mid-size arts organisation who needs technical production expertise — AV, immersive media, interactive — but can't justify a full-time technical hire. They've tried agencies (too slow, too expensive) and AV engineers (don't understand the creative intent).</textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q04</span><label class="q-label" for="q4">The problem you solve</label></div>
+        <p class="q-hint">Before they find you? After?</p>
+        <textarea id="q4" rows="3">Before: scrambling at install week because nobody spec'd the AV properly. After: a technical partner who speaks both creative and engineering, shows up on time, and ships the thing.</textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q05</span><label class="q-label" for="q5">Why you and not the three nearest competitors?</label></div>
+        <p class="q-hint">Name the competitors. Say what makes you different.</p>
+        <textarea id="q5" rows="3">Competitors: production companies (too expensive), AV hire firms (kit not expertise), digital agencies (no installation experience). Difference: 24 years in the sector, 16 as Head of AV/IT at Nottingham Contemporary. I know what it looks like on the wall, not just in the spec doc.</textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q06</span><label class="q-label" for="q6">Tagline</label></div>
+        <p class="q-hint">Leave blank to generate three options from your answers.</p>
+        <input type="text" id="q6" value="Vibe anything into existence.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q07</span><label class="q-label" for="q7">The one action</label></div>
+        <p class="q-hint">Buy / book a call / download / apply. Pick one — everything else is secondary.</p>
+        <input type="text" id="q7" value="Book a discovery call">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q08</span><label class="q-label">Top three services or products</label></div>
+        <p class="q-hint">Name + one sentence each. Include price if it's public.</p>
+        <div class="field-group">
+          <div class="q-block"><div class="q-num" style="margin-bottom:6px">1</div><input type="text" id="q8a" value="Technical Production Partner — embedded AV/IT expertise for exhibitions, installations, and live events."></div>
+          <div class="q-block"><div class="q-num" style="margin-bottom:6px">2</div><input type="text" id="q8b" value="Digital Commission Delivery — end-to-end technical production for funded digital art projects."></div>
+          <div class="q-block"><div class="q-num" style="margin-bottom:6px">3</div><input type="text" id="q8c" value="AI Workflow Consultancy — generative AI and automation workflows for creative organisations."></div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <span></span>
+        <span class="step-counter">1 / 7</span>
+        <button class="btn btn-primary" onclick="next()">Brand →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 02 -->
+    <div class="section" id="s1">
+      <div class="section-header">
+        <div class="section-num">02 · The Brand</div>
+        <h2 class="section-title">How it should look and feel</h2>
+        <p class="section-desc">Don't pick what sounds impressive — pick what your ideal customer trusts.</p>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q09</span><label class="q-label" for="q9">Logo</label></div>
+        <p class="q-hint">File path, URL, or describe what you have.</p>
+        <input type="text" id="q9" value="Text wordmark only for now.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q10</span><label class="q-label" for="q10">Colours</label></div>
+        <p class="q-hint">Hex codes, a reference URL, or describe it.</p>
+        <input type="text" id="q10" value="No fixed palette. Dark editorial feel. Not AI-purple. Serious but not corporate.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q11</span><label class="q-label" for="q11">Fonts</label></div>
+        <p class="q-hint">Specific names or "choose for me." Avoid Inter, Roboto.</p>
+        <input type="text" id="q11" value="Choose — avoid Inter and Roboto. Something with character.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q12</span><label class="q-label">Vibe</label></div>
+        <p class="q-hint">Pick up to two.</p>
+        <div class="vibe-grid" id="vibeGrid">
+          <button class="vibe-pill on" onclick="toggleVibe(this)">editorial</button>
+          <button class="vibe-pill" onclick="toggleVibe(this)">minimal</button>
+          <button class="vibe-pill on" onclick="toggleVibe(this)">technical</button>
+          <button class="vibe-pill" onclick="toggleVibe(this)">bold</button>
+          <button class="vibe-pill" onclick="toggleVibe(this)">brutalist</button>
+          <button class="vibe-pill" onclick="toggleVibe(this)">luxury</button>
+          <button class="vibe-pill" onclick="toggleVibe(this)">playful</button>
+          <button class="vibe-pill" onclick="toggleVibe(this)">industrial</button>
+          <button class="vibe-pill" onclick="toggleVibe(this)">warm</button>
+          <button class="vibe-pill" onclick="toggleVibe(this)">archival</button>
+          <button class="vibe-pill" onclick="toggleVibe(this)">handmade</button>
+          <button class="vibe-pill" onclick="toggleVibe(this)">clinical</button>
+        </div>
+      </div>
+
+      <hr class="q-divider">
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q13</span><label class="q-label">Three sites you love</label></div>
+        <p class="q-hint">Any industry. Say why if you can.</p>
+        <div class="field-group">
+          <div class="q-block"><input type="text" id="q13a" value="https://every.to — editorial, dark, confident typography"></div>
+          <div class="q-block"><input type="text" id="q13b" value="https://linear.app — minimal, fast, purposeful"></div>
+          <div class="q-block"><input type="text" id="q13c" value="https://stripe.com — clear hierarchy, single CTA dominates"></div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q14</span><label class="q-label">Two competitor sites — do not copy</label></div>
+        <div class="field-group">
+          <div class="q-block"><input type="text" id="q14a" value="Generic freelancer portfolios — full-bleed hero, 'hire me' CTA, case study grid"></div>
+          <div class="q-block"><input type="text" id="q14b" value="AV production company sites — corporate blue, stock photography, services accordion"></div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q15</span><label class="q-label" for="q15">Photos and media</label></div>
+        <textarea id="q15" rows="2">Some installation shots from past projects. Limited professional photography. No stock please.</textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q16</span><label class="q-label" for="q16">Social proof</label></div>
+        <p class="q-hint">Testimonials, case studies, press, client logos. Paste text or say where it lives.</p>
+        <textarea id="q16" rows="2">Past clients: Nottingham Contemporary, Tate, Baltic, Liverpool Biennial. Written testimonials to follow.</textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q17</span><label class="q-label" for="q17">Your voice</label></div>
+        <p class="q-hint">Formal/Casual, Serious/Playful, Opinionated/Neutral, Verbose/Terse — then paste something you've written.</p>
+        <textarea id="q17" rows="4">Casual. Opinionated. Terse leaning. Short direct sentences. Plain language, no jargon. Sample: "I've been doing this for 24 years. I know what works in a gallery space and what looks great in a pitch deck but falls apart on install day. I'd rather tell you that upfront."</textarea>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn" onclick="prev()">← Business</button>
+        <span class="step-counter">2 / 7</span>
+        <button class="btn btn-primary" onclick="next()">Pages →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 03 -->
+    <div class="section" id="s2">
+      <div class="section-header">
+        <div class="section-num">03 · The Pages</div>
+        <h2 class="section-title">The sitemap</h2>
+        <p class="section-desc">Delete what you don't need. Add what's missing.</p>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q18</span><label class="q-label" for="q18">Page list</label></div>
+        <textarea id="q18" rows="6">Home
+About / Who I Am
+Services / What I Do
+Portfolio / Case Studies (3–4 projects at launch)
+Contact</textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q19</span><label class="q-label" for="q19">Blog or writing section?</label></div>
+        <input type="text" id="q19" value="Not at launch. Leave room in the architecture — flat Markdown files when it comes.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q20</span><label class="q-label" for="q20">E-commerce?</label></div>
+        <input type="text" id="q20" value="No — services only.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q21</span><label class="q-label" for="q21">Portfolio or gallery?</label></div>
+        <textarea id="q21" rows="2">Yes — 3 to 4 projects at launch. Category filter: Exhibition / Installation / Digital / Audio. Each project gets its own page. No lightbox, no password protection.</textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q22</span><label class="q-label" for="q22">Pricing page?</label></div>
+        <input type="text" id="q22" value="No public pricing. Contact for quote.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q23</span><label class="q-label" for="q23">Anything unusual?</label></div>
+        <p class="q-hint">Booking, calculator, quiz, map, event listings, members area, language switcher.</p>
+        <textarea id="q23" rows="2">Nothing unusual at v1.</textarea>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn" onclick="prev()">← Brand</button>
+        <span class="step-counter">3 / 7</span>
+        <button class="btn btn-primary" onclick="next()">Functionality →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 04 -->
+    <div class="section" id="s3">
+      <div class="section-header">
+        <div class="section-num">04 · The Functionality</div>
+        <h2 class="section-title">What it has to do</h2>
+        <p class="section-desc">v1 vs v2. Be ruthless about what waits.</p>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q24</span><label class="q-label" for="q24">Contact form</label></div>
+        <p class="q-hint">Yes/No + which fields.</p>
+        <input type="text" id="q24" value="Yes — Name, Email, Project type (dropdown), Message. No phone, no budget.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q25</span><label class="q-label" for="q25">Calendar booking</label></div>
+        <input type="text" id="q25" value="Not at launch. May add Cal.com later — leave a slot for it.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q26</span><label class="q-label" for="q26">Newsletter</label></div>
+        <input type="text" id="q26" value="No newsletter at launch.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q27</span><label class="q-label" for="q27">Social media</label></div>
+        <input type="text" id="q27" value="Links only — no feeds. LinkedIn, Instagram. Maybe Bluesky.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q28</span><label class="q-label" for="q28">Other integrations</label></div>
+        <textarea id="q28" rows="2">Plausible Analytics (cookieless — no consent banner needed). No CRM, no live chat.</textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q29</span><label class="q-label" for="q29">Mobile</label></div>
+        <input type="text" id="q29" value="Mobile-first. No unusual mobile interactions — standard responsive layout.">
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn" onclick="prev()">← Pages</button>
+        <span class="step-counter">4 / 7</span>
+        <button class="btn btn-primary" onclick="next()">Tech →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 05 -->
+    <div class="section" id="s4">
+      <div class="section-header">
+        <div class="section-num">05 · The Technical Spec</div>
+        <h2 class="section-title">Builder only <span class="builder-badge">you</span></h2>
+        <p class="section-desc">Fill this in after you have client answers. The stack decision shapes the entire CLAUDE.md output.</p>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q30</span><label class="q-label">Stack decision</label></div>
+        <p class="q-hint">Choose based on what the project needs — not what you last used.</p>
+        <div class="stack-grid" id="stackGrid">
+          <div class="stack-opt on" onclick="selectStack(this,'Next.js + Tailwind CSS')">
+            <div class="sn">Next.js + Tailwind CSS</div>
+            <div class="sw">Use when: CMS, auth, e-commerce, or API routes likely later</div>
+          </div>
+          <div class="stack-opt" onclick="selectStack(this,'Astro + Tailwind CSS')">
+            <div class="sn">Astro + Tailwind CSS</div>
+            <div class="sw">Use when: mostly static content, fast build, minimal JS</div>
+          </div>
+          <div class="stack-opt" onclick="selectStack(this,'Plain HTML + CSS')">
+            <div class="sn">Plain HTML + CSS</div>
+            <div class="sw">Use when: one page, bulletproof, zero framework overhead</div>
+          </div>
+          <div class="stack-opt" onclick="selectStack(this,'Other')">
+            <div class="sn">Other</div>
+            <div class="sw">Name it and say why in the reasoning field</div>
+          </div>
+        </div>
+        <div style="height:10px"></div>
+        <input type="text" id="q30reason" placeholder="Reasoning (one sentence)" value="Next.js chosen for future flexibility — blog, portfolio CMS, and potential booking integration may come later.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q31</span><label class="q-label">Hosting and deployment</label></div>
+        <div class="two-col">
+          <input type="text" id="q31platform" placeholder="Platform" value="Vercel">
+          <input type="text" id="q31domain" placeholder="Domain + registrar" value="vibe-anything.com / .co.uk / .art — Cloudflare">
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q32</span><label class="q-label" for="q32">Performance targets</label></div>
+        <input type="text" id="q32" value="Lighthouse 90+ mobile. Core Web Vitals green. No heavy JS on first load.">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q33</span><label class="q-label" for="q33">Accessibility</label></div>
+        <input type="text" id="q33" value="WCAG AA minimum. Keyboard navigation essential. Dyslexia-friendly font toggle (neurodivergent audience likely).">
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q34</span><label class="q-label">v1 scope</label></div>
+        <textarea id="q34in" rows="3" placeholder="What's in v1?">IN: Home, About, Services (3), Portfolio (3–4 projects), Contact form, Plausible analytics, Mobile-first, WCAG AA</textarea>
+        <div style="height:8px"></div>
+        <textarea id="q34out" rows="2" placeholder="What's deferred to v2?">OUT: Blog, calendar booking, newsletter, testimonial carousel, pricing page</textarea>
+        <div style="height:8px"></div>
+        <input type="text" id="q34date" placeholder="Launch date" value="No hard deadline — quality over speed.">
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn" onclick="prev()">← Functionality</button>
+        <span class="step-counter">5 / 7</span>
+        <button class="btn btn-primary" onclick="next()">Content →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 06 -->
+    <div class="section" id="s5">
+      <div class="section-header">
+        <div class="section-num">06 · Content Inventory</div>
+        <h2 class="section-title">Builder only <span class="builder-badge">you</span></h2>
+        <p class="section-desc">Audit what actually exists. Gaps become [PLACEHOLDER] in the spec — Claude Code flags them rather than inventing.</p>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q35</span><label class="q-label" for="q35">Copy — paste what you have</label></div>
+        <p class="q-hint">Homepage headline:</p>
+        <textarea id="q35a" rows="2">Headline candidate: "I make the technical work." Sub: "Creative technologist and artist technical producer. 24 years in the UK arts sector."</textarea>
+        <div style="height:8px"></div>
+        <p class="q-hint">About / bio:</p>
+        <textarea id="q35b" rows="3">Jim Brouwer. Freelance Creative Technologist and Artist Technical Producer, Nottingham. 24 years in the UK arts sector. 16 years Head of AV/IT at Nottingham Contemporary. BA Fine Art (Time-Based Media), First Class. AV installation, multichannel audio, projection mapping, immersive media, VR, generative AI, data sonification.</textarea>
+        <div style="height:8px"></div>
+        <p class="q-hint">Other copy:</p>
+        <textarea id="q35c" rows="2">Neurodivergent. Personal access rider available on request. Work best with clear briefs, async-friendly comms, clients who trust technical decisions to the technical person.</textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q36</span><label class="q-label" for="q36">Assets checklist</label></div>
+        <p class="q-hint">What exists and where it lives.</p>
+        <textarea id="q36" rows="6">Logo: none — text wordmark only
+Colours: not confirmed — generating from brief
+Fonts: not confirmed — generating from brief
+Photos: installation shots exist — location TBC
+Client logos: Nottingham Contemporary, Tate, Baltic, Liverpool Biennial — need hi-res
+Testimonials: NOT YET</textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-meta"><span class="q-num">Q37</span><label class="q-label" for="q37">Gaps — what's missing before launch?</label></div>
+        <textarea id="q37" rows="5">1. Professional portrait / headshot
+2. Written testimonials (3 minimum)
+3. 3–4 project write-ups with images
+4. Final colour palette decision
+5. Logo / wordmark (even a type treatment)
+6. Client logo files at hi-res</textarea>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn" onclick="prev()">← Tech</button>
+        <span class="step-counter">6 / 7</span>
+        <button class="btn btn-primary" onclick="next()">Generate →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 07 — GENERATE -->
+    <div class="section" id="s6">
+      <div class="section-header">
+        <div class="section-num">07 · Generate</div>
+        <h2 class="section-title">Your Claude Code spec</h2>
+        <p class="section-desc">Save the output as <code>BRIEF.md</code> in your project root. Open Claude Code and say: <em>"Read BRIEF.md and build the site."</em></p>
+      </div>
+
+      <button class="btn-generate" onclick="generate()">Generate BRIEF.md</button>
+
+      <div class="output-wrap" id="outputWrap">
+        <div class="output-header">
+          <span class="output-title">BRIEF.md — drop this in your project root</span>
+          <button class="copy-btn" id="copyBtn" onclick="copyIt()">Copy to clipboard</button>
+        </div>
+        <div class="output-box" id="outputBox"></div>
+        <p class="output-note">Claude Code reads this spec at the start of every session. You don't re-explain context. You just build.</p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn" onclick="prev()">← Content</button>
+        <span class="step-counter">7 / 7</span>
+        <span></span>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+let cur = 0;
+let stack = 'Next.js + Tailwind CSS';
+
+function goTo(n) {
+  document.querySelectorAll('.section').forEach((s,i) => s.classList.toggle('active', i===n));
+  document.querySelectorAll('.nav-item').forEach((b,i) => b.classList.toggle('active', i===n));
+  cur = n;
+  window.scrollTo(0,0);
+}
+function next() { if(cur<6) goTo(cur+1); }
+function prev() { if(cur>0) goTo(cur-1); }
+
+function toggleVibe(btn) {
+  const sel = document.querySelectorAll('.vibe-pill.on');
+  if(btn.classList.contains('on')) { btn.classList.remove('on'); return; }
+  if(sel.length >= 2) return;
+  btn.classList.add('on');
+}
+function selectStack(el, val) {
+  document.querySelectorAll('.stack-opt').forEach(o=>o.classList.remove('on'));
+  el.classList.add('on');
+  stack = val;
+}
+
+function v(id) { const el=document.getElementById(id); return el ? el.value.trim() : ''; }
+function vibes() { return [...document.querySelectorAll('.vibe-pill.on')].map(b=>b.textContent).join(' / ') || '[not selected]'; }
+
+function generate() {
+  const d = new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
+  const out = `# BRIEF.md
+# ${v('q1')||'Unnamed Project'} — Site Brief
+# Generated ${d} · vibe-anything.com Site Brief System v2.0
+
+---
+
+## 01 · The Business
+
+**Business name:** ${v('q1')||'[PLACEHOLDER]'}
+
+**One sentence:** ${v('q2')||'[PLACEHOLDER]'}
+
+**Ideal customer:** ${v('q3')||'[PLACEHOLDER]'}
+
+**Problem solved:** ${v('q4')||'[PLACEHOLDER]'}
+
+**Differentiation:** ${v('q5')||'[PLACEHOLDER]'}
+
+**Tagline:** ${v('q6')||'[PLACEHOLDER — generate three options from answers above]'}
+
+**Primary action:** ${v('q7')||'[PLACEHOLDER]'}
+
+**Services:**
+1. ${v('q8a')||'[PLACEHOLDER]'}
+2. ${v('q8b')||'[PLACEHOLDER]'}
+3. ${v('q8c')||'[PLACEHOLDER]'}
+
+---
+
+## 02 · The Brand
+
+**Logo:** ${v('q9')||'[PLACEHOLDER]'}
+**Colours:** ${v('q10')||'[PLACEHOLDER]'}
+**Fonts:** ${v('q11')||'[PLACEHOLDER]'}
+**Vibe:** ${vibes()}
+
+**Reference sites (emulate these):**
+1. ${v('q13a')||'[PLACEHOLDER]'}
+2. ${v('q13b')||'[PLACEHOLDER]'}
+3. ${v('q13c')||'[PLACEHOLDER]'}
+
+**Competitor sites (do NOT copy):**
+1. ${v('q14a')||'[PLACEHOLDER]'}
+2. ${v('q14b')||'[PLACEHOLDER]'}
+
+**Media:** ${v('q15')||'[PLACEHOLDER]'}
+**Social proof:** ${v('q16')||'[PLACEHOLDER]'}
+**Voice:** ${v('q17')||'[PLACEHOLDER]'}
+
+---
+
+## 03 · The Pages
+
+**Sitemap:**
+${v('q18')||'[PLACEHOLDER]'}
+
+**Blog:** ${v('q19')||'[PLACEHOLDER]'}
+**E-commerce:** ${v('q20')||'No.'}
+**Portfolio:** ${v('q21')||'[PLACEHOLDER]'}
+**Pricing:** ${v('q22')||'[PLACEHOLDER]'}
+**Unusual pages:** ${v('q23')||'None.'}
+
+---
+
+## 04 · The Functionality
+
+**Contact form:** ${v('q24')||'[PLACEHOLDER]'}
+**Calendar booking:** ${v('q25')||'No.'}
+**Newsletter:** ${v('q26')||'No.'}
+**Social:** ${v('q27')||'[PLACEHOLDER]'}
+**Integrations:** ${v('q28')||'None.'}
+**Mobile:** ${v('q29')||'Mobile-first responsive.'}
+
+---
+
+## 05 · Technical Spec
+
+**Stack:** ${stack}
+**Reasoning:** ${v('q30reason')||'[PLACEHOLDER]'}
+**Hosting:** ${v('q31platform')||'[PLACEHOLDER]'}
+**Domain:** ${v('q31domain')||'[PLACEHOLDER]'}
+**Performance:** ${v('q32')||'Lighthouse 90+ mobile.'}
+**Accessibility:** ${v('q33')||'WCAG AA.'}
+
+**v1 scope:**
+${v('q34in')||'[PLACEHOLDER]'}
+
+**Deferred to v2:**
+${v('q34out')||'[PLACEHOLDER]'}
+
+**Launch date:** ${v('q34date')||'TBC'}
+
+---
+
+## 06 · Content
+
+**Homepage headline:** ${v('q35a')||'[PLACEHOLDER]'}
+
+**About / bio:** ${v('q35b')||'[PLACEHOLDER]'}
+
+**Other copy:** ${v('q35c')||'[PLACEHOLDER]'}
+
+**Assets:**
+${v('q36')||'[PLACEHOLDER — audit what exists]'}
+
+**Gaps before launch:**
+${v('q37')||'[PLACEHOLDER]'}
+
+---
+
+## 07 · Machine Prompt
+
+Save this file as BRIEF.md in your project root.
+Open Claude Code in the project directory and paste:
+
+\`\`\`
+Read BRIEF.md in full.
+
+Generate the following files:
+
+1. CLAUDE.md — project overview, stack decision, design direction,
+   key constraints. End with: "Read /spec on every session start."
+
+2. /spec/content.md — all copy from the brief,
+   with [PLACEHOLDER] markers where content is missing
+
+3. /spec/design.md — colour palette, fonts, vibe direction,
+   reference sites, and what NOT to copy
+
+4. /spec/pages.md — sitemap with one paragraph of intent per page
+
+5. /spec/functionality.md — forms, integrations, tools, setup notes
+
+6. /spec/decisions.md — stack choice with reasoning,
+   log format for future decisions
+
+7. /spec/scope.md — v1 in-scope list, v2 deferred list, launch date
+
+Once spec files are confirmed complete, begin building the site
+starting with the homepage.
+
+Ask me before making any decision not covered by the brief.
+Do not invent requirements. Flag gaps rather than filling
+them with assumptions.
+\`\`\`
+`;
+  document.getElementById('outputBox').textContent = out;
+  document.getElementById('outputWrap').classList.add('visible');
+  window._brief = out;
+  document.getElementById('outputWrap').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function copyIt() {
+  if(!window._brief) return;
+  navigator.clipboard.writeText(window._brief).then(()=>{
+    const b = document.getElementById('copyBtn');
+    b.textContent = 'Copied ✓';
+    b.classList.add('copied');
+    setTimeout(()=>{ b.textContent='Copy to clipboard'; b.classList.remove('copied'); }, 2200);
+  });
+}
+</script>
+</body>
+</html>
